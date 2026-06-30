@@ -1,0 +1,60 @@
+====================================================================
+          HƯỚNG DẪN CÀI ĐẶT VÀ KHỞI CHẠY DỰ ÁN TECH STORE
+                    Sinh viên: Bùi Đình Toàn
+====================================================================
+
+1. YÊU CẦU MÔI TRƯỜNG (PREREQUISITES)
+Để hệ thống hoạt động chính xác, máy tính cần cài đặt sẵn:
+- Node.js (Phiên bản v16.x hoặc mới hơn).
+- MySQL Server (Phiên bản 8.0) hoặc XAMPP (nếu dùng phpMyAdmin).
+- Trình duyệt web: Google Chrome, Microsoft Edge, hoặc Firefox.
+- Trình soạn thảo (Tùy chọn): Visual Studio Code.
+
+--------------------------------------------------------------------
+2. HƯỚNG DẪN CÀI ĐẶT CƠ SỞ DỮ LIỆU (DATABASE)
+Bước 1: Mở phần mềm quản lý MySQL (MySQL Workbench, phpMyAdmin, hoặc Navicat).
+Bước 2: Tạo một Database mới với tên là: tech_store
+Bước 3: Chọn chức năng Import và trỏ tới file `tech_store.sql` nằm trong thư mục `Database/` của file nén.
+Bước 4: Nhấn thực thi (Execute/Go) để tạo các bảng và dữ liệu mẫu.
+
+--------------------------------------------------------------------
+3. HƯỚNG DẪN CÀI ĐẶT MÃ NGUỒN (SOURCE CODE)
+Bước 1: Giải nén file báo cáo, truy cập vào thư mục `Source_Code`.
+Bước 2: Mở cửa sổ Terminal (hoặc Command Prompt) tại đúng thư mục `Source_Code`.
+Bước 3: Chạy câu lệnh sau để tải các thư viện cần thiết (Express, EJS, MySQL2, Bcrypt...):
+        > npm install
+
+Bước 4: Mở file `.env` (hoặc file `config/database.js` tùy cấu trúc) và kiểm tra lại thông tin kết nối Database cho khớp với máy của thầy cô:
+        DB_HOST=localhost
+        DB_USER=root
+        DB_PASS= (Mật khẩu MySQL của máy, để trống nếu dùng XAMPP mặc định)
+        DB_NAME=tech_store
+
+--------------------------------------------------------------------
+4. KHỞI CHẠY DỰ ÁN
+Bước 1: Tại cửa sổ Terminal đang mở ở bước 3, chạy lệnh sau để khởi động Server:
+        > npm start  
+        (hoặc lệnh: node app.js)
+Bước 2: Nếu Terminal báo "Server is running on port 3000", quá trình khởi chạy đã thành công.
+Bước 3: Mở trình duyệt web và truy cập vào đường dẫn:
+        http://localhost:3000
+
+--------------------------------------------------------------------
+5. TÀI KHOẢN ĐĂNG NHẬP MẶC ĐỊNH
+Để test các chức năng phân quyền, vui lòng sử dụng các tài khoản sau:
+
+[Tài khoản Quản trị viên - Admin]
+- URL đăng nhập: http://localhost:3000/login
+- Email / Username: toanddtank@gmail.com
+- Mật khẩu: 123456
+- Quyền hạn: Truy cập Dashboard, thêm/sửa/xóa sản phẩm, quản lý đơn hàng.
+
+[Tài khoản Khách hàng - Customer]
+- URL đăng nhập: http://localhost:3000/login
+- Email / Username: abc@gmail.com
+- Mật khẩu: 123456
+- Quyền hạn: Xem sản phẩm, thêm vào giỏ hàng, thanh toán, xem lịch sử đơn hàng.
+
+====================================================================
+                        KẾT THÚC HƯỚNG DẪN
+====================================================================
